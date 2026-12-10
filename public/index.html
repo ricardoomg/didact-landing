@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DiDAC-T | Capacitación, Consultoría y Soporte Técnico Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:     #080E1A;
+  --navy-m:   #0A1120;
+  --navy-l:   #101B30;
+  --electric: #00D4FF;
+  --electric-d:#0096c7;
+  --orange:   #FF5E1A;
+  --green:    #00FF88;
+  --slate:    #7E93B0;
+  --slate-l:  #B8CBDF;
+  --surface:  #0C1726;
+  --surface-l:#13243C;
+  --white:    #EAF3FF;
+  --border:   rgba(0,212,255,0.12);
+  --border-s: rgba(0,212,255,0.28);
+  --glass:    rgba(12,23,38,0.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Figtree',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+.display{font-family:'Rajdhani',sans-serif;}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--electric);border-radius:2px}
+::selection{background:rgba(0,212,255,.25);color:#fff}
+
+/* ── Grain / noise overlay ── */
+.noise::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:.7;mix-blend-mode:overlay;
+}
+
+/* ── Grid lines bg ── */
+.grid-bg{
+  background-image:
+    linear-gradient(rgba(0,212,255,0.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.045) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+
+/* ═══════════════ NAV ═══════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(8,14,26,0.72);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--border);
+  transition:background .3s,border-color .3s;
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  padding:0 2rem;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+/* scroll progress — electric line under nav */
+#nav-progress{
+  position:absolute;left:0;bottom:-1px;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--electric),var(--green));
+  box-shadow:0 0 12px var(--electric),0 0 4px var(--electric);
+  transition:width .08s linear;
+}
+.logo{
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.25rem;
+  color:var(--white);letter-spacing:.02em;text-decoration:none;
+  display:flex;align-items:center;gap:.55rem;position:relative;
+}
+.logo .lt{position:relative;display:inline-block}
+.logo .lt span{color:var(--electric);}
+.logo-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.55rem;
+  background:var(--electric);color:var(--navy);
+  padding:3px 6px;border-radius:3px;font-weight:700;
+  letter-spacing:.1em;
+}
+/* glitch */
+.logo .lt::before,.logo .lt::after{
+  content:attr(data-txt);position:absolute;top:0;left:0;
+  opacity:0;pointer-events:none;
+}
+.logo:hover .lt::before{
+  opacity:.85;color:var(--orange);animation:glitch1 .4s steps(2) infinite;
+}
+.logo:hover .lt::after{
+  opacity:.85;color:var(--green);animation:glitch2 .4s steps(2) infinite;
+}
+@keyframes glitch1{0%{transform:translate(0,0);clip-path:inset(0 0 60% 0)}50%{transform:translate(-2px,1px);clip-path:inset(40% 0 0 0)}100%{transform:translate(1px,-1px);clip-path:inset(0 0 60% 0)}}
+@keyframes glitch2{0%{transform:translate(0,0);clip-path:inset(50% 0 0 0)}50%{transform:translate(2px,-1px);clip-path:inset(0 0 50% 0)}100%{transform:translate(-1px,1px);clip-path:inset(50% 0 0 0)}}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Rajdhani',sans-serif;
+  font-size:.95rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--slate-l);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;
+  background:var(--electric);transition:width .25s;
+}
+.nav-links a:hover{color:var(--electric)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:transparent;border:1px solid var(--electric);
+  color:var(--electric);font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.5rem 1.35rem;border-radius:4px;cursor:pointer;
+  transition:all .25s;text-decoration:none;position:relative;overflow:hidden;
+}
+.nav-cta::before{
+  content:'';position:absolute;inset:0;background:var(--electric);
+  transform:translateX(-101%);transition:transform .25s;z-index:-1;
+}
+.nav-cta:hover{color:var(--navy)}
+.nav-cta:hover::before{transform:none}
+
+/* ═══════════════ HERO ═══════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding-top:66px;
+}
+#hero-canvas{
+  position:absolute;inset:0;z-index:0;display:block;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 62% 38%, rgba(0,212,255,.10) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 42% at 86% 72%, rgba(255,94,26,.08) 0%, transparent 60%);
+}
+.hero-vignette{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(6,11,21,.85) 100%);
+}
+.hero-content{
+  position:relative;z-index:3;
+  max-width:1280px;margin:0 auto;padding:0 2rem;
+  display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  color:var(--electric);letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--border-s);background:rgba(0,212,255,.06);
+  padding:.4rem 1rem;border-radius:3px;margin-bottom:1.6rem;
+  backdrop-filter:blur(6px);
+}
+.hero-tag::before{content:'//';opacity:.7}
+.hero-tag .live{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:livepulse 1.6s ease-in-out infinite;
+}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{
+  font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:clamp(3.2rem,7.2vw,6.6rem);line-height:.92;
+  letter-spacing:-.01em;margin-bottom:1.6rem;text-transform:uppercase;
+}
+.hero-h1 em{font-style:normal;color:var(--electric);text-shadow:0 0 32px rgba(0,212,255,.4)}
+.hero-h1 .outline{
+  -webkit-text-stroke:1.5px var(--electric);color:transparent;
+}
+.hero-desc{
+  font-size:1.08rem;color:var(--slate-l);font-weight:300;
+  max-width:520px;line-height:1.8;margin-bottom:2rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:var(--electric);color:var(--navy);
+  padding:.9rem 2rem;border-radius:4px;text-decoration:none;
+  border:none;cursor:pointer;transition:all .25s;
+  display:inline-flex;align-items:center;gap:.55rem;
+  box-shadow:0 4px 24px rgba(0,212,255,.18);
+}
+.btn-primary:hover{background:#1ee0ff;transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,212,255,.35)}
+.btn-outline{
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.95rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(255,255,255,.02);color:var(--white);
+  padding:.9rem 2rem;border-radius:4px;text-decoration:none;
+  border:1px solid rgba(234,243,255,.22);cursor:pointer;transition:all .25s;
+  display:inline-flex;align-items:center;gap:.5rem;backdrop-filter:blur(6px);
+}
+.btn-outline:hover{border-color:var(--electric);color:var(--electric);background:rgba(0,212,255,.05)}
+
+/* floating glass card */
+.hero-card{
+  background:var(--glass);
+  border:1px solid var(--border-s);border-radius:10px;
+  padding:1.75rem;position:relative;overflow:hidden;
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--electric),transparent);
+}
+.hero-card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.2rem;font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.12em;color:var(--slate);text-transform:uppercase;
+}
+.hero-card-head .stat-live{display:flex;align-items:center;gap:.4rem;color:var(--green)}
+.hero-card-head .stat-live .d{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:livepulse 1.6s infinite}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
+.stat-box{
+  background:rgba(19,36,60,.5);border:1px solid var(--border);
+  border-radius:6px;padding:1rem;
+}
+.stat-n{
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.9rem;
+  color:var(--electric);line-height:1;margin-bottom:.3rem;
+}
+.stat-l{font-size:.7rem;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;}
+.hero-domains{display:flex;flex-direction:column;gap:.5rem;}
+.domain-pill{
+  display:flex;align-items:center;gap:.6rem;
+  background:rgba(8,14,26,.5);border:1px solid var(--border);
+  border-radius:4px;padding:.6rem .8rem;
+  font-size:.8rem;color:var(--slate-l);
+  transition:border-color .2s,transform .2s;cursor:default;
+}
+.domain-pill:hover{border-color:var(--electric);color:var(--white);transform:translateX(3px)}
+.domain-pill .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--electric);flex-shrink:0;box-shadow:0 0 6px var(--electric);
+}
+.domain-pill .dot.orange{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+
+.hero-scroll{
+  position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;
+  color:var(--slate);text-transform:uppercase;
+}
+.hero-scroll .line{width:1px;height:34px;background:linear-gradient(var(--electric),transparent);position:relative;overflow:hidden}
+.hero-scroll .line::after{content:'';position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--electric);animation:scrolldown 1.8s ease-in-out infinite}
+@keyframes scrolldown{0%{top:-50%}100%{top:100%}}
+
+/* ═══════════════ SECTION COMMONS ═══════════════ */
+.section{padding:7rem 2rem;position:relative;}
+.container{max-width:1280px;margin:0 auto;position:relative;z-index:2}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  color:var(--electric);letter-spacing:.16em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--electric);box-shadow:0 0 6px var(--electric)}
+.section-h2{
+  font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:clamp(2.2rem,4.6vw,3.8rem);letter-spacing:-.01em;
+  line-height:1.02;margin-bottom:1rem;text-transform:uppercase;
+}
+.section-h2 span{color:var(--electric);text-shadow:0 0 28px rgba(0,212,255,.35)}
+.section-lead{
+  font-size:1.02rem;color:var(--slate-l);font-weight:300;
+  max-width:580px;line-height:1.8;
+}
+
+/* clip reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}
+.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.32s}
+.reveal.d4{transition-delay:.44s}
+.clip-reveal{clip-path:inset(0 100% 0 0);opacity:0;transition:clip-path .9s cubic-bezier(.76,0,.24,1),opacity .5s ease}
+.clip-reveal.in{clip-path:inset(0 0 0 0);opacity:1}
+
+/* ═══════════════ ÁREAS ═══════════════ */
+#areas{background:var(--navy-m);}
+.areas-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  margin-top:3rem;
+}
+.area-card{
+  background:var(--navy-m);
+  padding:2.2rem 1.9rem;
+  transition:background .3s;
+  cursor:default;position:relative;
+  transform-style:preserve-3d;
+}
+.area-card::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,.08),transparent 45%);
+  transition:opacity .3s;
+}
+.area-card:hover{background:var(--surface-l)}
+.area-card:hover::after{opacity:1}
+.area-icon{
+  width:46px;height:46px;border-radius:8px;
+  border:1px solid var(--border-s);background:rgba(0,212,255,.07);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.3rem;transition:background .25s,box-shadow .25s;
+}
+.area-card:hover .area-icon{background:rgba(0,212,255,.16);box-shadow:0 0 20px rgba(0,212,255,.2)}
+.area-icon svg{color:var(--electric);animation:chippulse 3s ease-in-out infinite}
+@keyframes chippulse{0%,100%{opacity:.85;filter:drop-shadow(0 0 0 transparent)}50%{opacity:1;filter:drop-shadow(0 0 6px rgba(0,212,255,.6))}}
+.area-card h3{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.35rem;
+  margin-bottom:.6rem;letter-spacing:.01em;text-transform:uppercase;
+}
+.area-card p{font-size:.9rem;color:var(--slate);line-height:1.7}
+.area-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem;}
+.area-tag-chip{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  background:rgba(0,212,255,.06);border:1px solid var(--border);
+  color:var(--slate-l);padding:.22rem .6rem;border-radius:3px;
+  letter-spacing:.04em;transition:all .2s;
+}
+.area-card:hover .area-tag-chip{border-color:var(--border-s)}
+
+/* metric strip */
+.metric-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin-top:1px;
+}
+.metric{
+  background:var(--navy-m);padding:1.6rem 1.4rem;text-align:left;
+}
+.metric .mn{
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:2.4rem;
+  color:var(--electric);line-height:1;letter-spacing:-.02em;
+}
+.metric .mn .suf{color:var(--orange);font-size:1.6rem}
+.metric .ml{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--slate);text-transform:uppercase;letter-spacing:.08em;margin-top:.5rem}
+
+/* ═══════════════ PROGRAMAS / RUTA ═══════════════ */
+#programas{background:var(--navy);overflow:hidden}
+.plant-schematic{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.5;display:flex;align-items:center;justify-content:flex-end;
+}
+.plant-schematic svg{width:60%;max-width:820px;height:auto;color:var(--electric)}
+.ruta-wrap{margin-top:3.5rem;position:relative;z-index:2}
+.ruta-line{
+  position:absolute;left:23px;top:10px;bottom:10px;width:2px;
+  background:rgba(0,212,255,.12);overflow:hidden;border-radius:2px;
+}
+.ruta-line::after{
+  content:'';position:absolute;left:0;width:100%;height:34%;
+  background:linear-gradient(to bottom,transparent,var(--electric),var(--green),transparent);
+  filter:blur(.5px);animation:energyflow 3.2s linear infinite;
+}
+@keyframes energyflow{0%{top:-40%}100%{top:100%}}
+.ruta-items{display:flex;flex-direction:column;gap:0;}
+.ruta-item{
+  display:grid;grid-template-columns:48px 1fr;gap:1.6rem;
+  padding:2.1rem 0;border-bottom:1px solid var(--border);
+  position:relative;align-items:start;
+}
+.ruta-item:last-child{border-bottom:none}
+.ruta-node{
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--border-s);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;z-index:2;position:relative;
+  transition:all .25s;
+}
+.ruta-item:hover .ruta-node{border-color:var(--electric);background:rgba(0,212,255,.12);box-shadow:0 0 20px rgba(0,212,255,.3)}
+.ruta-node svg{color:var(--electric)}
+.ruta-node.highlight{
+  border-color:var(--orange);background:rgba(255,94,26,.14);
+}
+.ruta-node.highlight svg{color:var(--orange)!important}
+/* radar halo */
+.ruta-node.highlight::before,.ruta-node.highlight::after{
+  content:'';position:absolute;inset:-2px;border-radius:50%;
+  border:1px solid var(--orange);animation:radar 2.4s ease-out infinite;
+}
+.ruta-node.highlight::after{animation-delay:1.2s}
+@keyframes radar{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.ruta-body h3{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.4rem;
+  margin-bottom:.45rem;text-transform:uppercase;letter-spacing:.01em;
+}
+.ruta-highlight-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  background:rgba(255,94,26,.12);border:1px solid rgba(255,94,26,.35);
+  color:var(--orange);padding:.24rem .7rem;border-radius:3px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:.55rem;
+}
+.ruta-body p{font-size:.92rem;color:var(--slate);line-height:1.7;max-width:680px}
+.ruta-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem;}
+.ruta-chip{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;background:rgba(0,212,255,.05);
+  border:1px solid var(--border);color:var(--slate-l);
+  padding:.22rem .65rem;border-radius:3px;letter-spacing:.03em;
+}
+
+/* ═══════════════ MODALIDADES ═══════════════ */
+#modalidades{background:var(--navy-m);}
+.mod-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.mod-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:2rem;position:relative;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;cursor:default;
+  transform-style:preserve-3d;
+}
+.mod-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--electric),transparent);
+  transform:scaleX(0);transition:transform .35s;
+}
+.mod-card:hover{border-color:var(--border-s);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mod-card:hover::after{transform:scaleX(1)}
+.mod-card.featured{border-color:rgba(0,212,255,.3);background:var(--surface-l)}
+.mod-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  background:rgba(0,212,255,.1);color:var(--electric);
+  border:1px solid var(--border-s);
+  padding:.24rem .65rem;border-radius:3px;letter-spacing:.08em;
+  display:inline-block;margin-bottom:1.1rem;
+}
+.mod-badge.featured{background:rgba(0,212,255,.2);border-color:rgba(0,212,255,.4)}
+.mod-card h3{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;
+  margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.01em;
+}
+.mod-card p{font-size:.88rem;color:var(--slate);line-height:1.7}
+.mod-detail{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+.mod-detail li{
+  font-size:.82rem;color:var(--slate-l);list-style:none;padding:.24rem 0;
+  display:flex;align-items:center;gap:.5rem;
+}
+.mod-detail li::before{content:'▸';color:var(--electric);font-size:.8rem;}
+
+/* ═══════════════ CAMPUS ═══════════════ */
+#campus{background:var(--navy);position:relative;overflow:hidden;}
+.campus-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.campus-visual{
+  background:var(--glass);border:1px solid var(--border-s);
+  border-radius:12px;overflow:hidden;position:relative;
+  backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.4);
+  padding:1.4rem;
+}
+.term-head{
+  display:flex;align-items:center;gap:.5rem;padding:0 .2rem .9rem;
+  border-bottom:1px solid var(--border);margin-bottom:.9rem;
+}
+.term-dots{display:flex;gap:.4rem}
+.term-dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term-dots i:nth-child(1){background:var(--orange)}
+.term-dots i:nth-child(2){background:#FFC93C}
+.term-dots i:nth-child(3){background:var(--green)}
+.term-title{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--slate);letter-spacing:.08em;margin-left:.4rem}
+.term-title .blink{color:var(--green)}
+.terminal{
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;line-height:1.9;
+  min-height:230px;color:var(--slate-l);
+}
+.term-line{display:block;white-space:pre-wrap;word-break:break-word}
+.term-line .ts{color:var(--electric);opacity:.7}
+.term-line .ok{color:var(--green)}
+.term-line .warn{color:var(--orange)}
+.term-line .usr{color:var(--white)}
+.term-cursor{display:inline-block;width:8px;height:14px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 6px var(--green)}
+@keyframes blink{50%{opacity:0}}
+.campus-mini-bars{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.campus-row{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;margin-bottom:.35rem;color:var(--slate-l)
+}
+.campus-val{color:var(--white)}
+.campus-bar{height:5px;background:rgba(19,36,60,.8);border-radius:3px;overflow:hidden;margin-bottom:.7rem}
+.campus-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--electric),var(--orange));width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.campus-perks{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.75rem;}
+.perk{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:.95rem 1.05rem;
+  display:flex;align-items:flex-start;gap:.65rem;transition:border-color .25s;
+}
+.perk:hover{border-color:var(--border-s)}
+.perk-icon{color:var(--electric);flex-shrink:0;margin-top:1px;}
+.perk h4{font-size:.92rem;font-weight:600;font-family:'Rajdhani',sans-serif;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.02em}
+.perk p{font-size:.76rem;color:var(--slate);line-height:1.5}
+
+/* ═══════════════ WHY ═══════════════ */
+#diferencial{background:var(--navy-m);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.why-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:1.85rem;
+  display:flex;flex-direction:column;gap:.7rem;
+  transition:border-color .3s,box-shadow .3s;transform-style:preserve-3d;position:relative;overflow:hidden;
+}
+.why-card:hover{border-color:var(--border-s);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.why-number{
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:2.6rem;
+  color:var(--electric);opacity:.22;line-height:1;
+}
+.why-card h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:.01em}
+.why-card p{font-size:.87rem;color:var(--slate);line-height:1.7}
+
+/* ═══════════════ ALIANZAS / LOGOS ═══════════════ */
+#alianzas{background:var(--navy);position:relative;overflow:hidden;}
+#alianzas .container{text-align:center}
+#alianzas .section-tag{justify-content:center}
+#alianzas .section-lead{margin:0 auto}
+.logos-wall{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1.25rem;margin-top:3.25rem;
+}
+.logo-tile{
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#fff,#eef4fb);
+  border:1px solid var(--border);
+  border-radius:10px;
+  height:110px;padding:1.4rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:all .3s ease;
+}
+.logo-tile::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,14,26,.06),rgba(8,14,26,.16));
+  opacity:.55;transition:opacity .3s ease;
+}
+.logo-tile img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;
+  filter:grayscale(100%);
+  opacity:.6;
+  transition:all .3s ease;
+  position:relative;z-index:1;
+}
+.logo-tile:hover{
+  border-color:var(--border-s);
+  transform:translateY(-4px);
+  box-shadow:0 18px 44px rgba(0,0,0,.35),0 0 24px rgba(0,212,255,.12);
+}
+.logo-tile:hover::after{opacity:0}
+.logo-tile:hover img{filter:grayscale(0%);opacity:1}
+
+/* ═══════════════ TESTIMONIOS ═══════════════ */
+#testimonios{background:var(--navy-m);position:relative;overflow:hidden;}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.testi-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.85rem;
+  display:flex;flex-direction:column;gap:1rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:border-color .3s,box-shadow .3s,transform .3s;
+}
+.testi-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--electric),transparent);
+  transform:scaleX(0);transition:transform .35s;
+}
+.testi-card:hover{
+  border-color:var(--border-s);
+  box-shadow:0 22px 54px rgba(0,0,0,.34);
+  transform:translateY(-4px);
+}
+.testi-card:hover::before{transform:scaleX(1)}
+.testi-head{display:flex;align-items:center;gap:.95rem}
+.testi-avatar{
+  width:48px;height:48px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;
+  color:var(--navy);letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--electric),var(--electric-d));
+  box-shadow:0 4px 14px rgba(0,212,255,.28);
+}
+.testi-avatar.orange{background:linear-gradient(135deg,#FF8A4C,var(--orange));box-shadow:0 4px 14px rgba(255,94,26,.28)}
+.testi-id{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.testi-name{
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.08rem;
+  color:var(--white);letter-spacing:.01em;line-height:1.1;
+}
+.testi-role{font-size:.74rem;color:var(--slate);line-height:1.4}
+.testi-stars{display:flex;gap:.18rem;color:#FFC93C;font-size:.95rem;letter-spacing:.05em}
+.testi-quote{
+  font-size:.9rem;color:var(--slate-l);line-height:1.75;
+  font-style:italic;position:relative;flex:1;
+}
+.testi-quote::before{
+  content:'\201C';font-family:Georgia,serif;
+  color:var(--electric);opacity:.35;font-size:2.4rem;
+  position:absolute;top:-1rem;left:-.4rem;line-height:1;
+}
+.testi-tag{
+  display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  background:rgba(0,212,255,.06);border:1px solid var(--border);
+  color:var(--slate-l);padding:.32rem .7rem;border-radius:4px;
+  letter-spacing:.03em;margin-top:auto;
+}
+.testi-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--electric);flex-shrink:0;box-shadow:0 0 6px var(--electric)}
+.testi-tag.orange::before{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+
+/* ═══════════════ CONTACTO ═══════════════ */
+#contacto{background:var(--navy);}
+.contact-wrap{display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:start;margin-top:3rem;}
+.contact-info h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:1rem;text-transform:uppercase}
+.contact-info p{font-size:.92rem;color:var(--slate);line-height:1.8;margin-bottom:1.5rem}
+.contact-details{display:flex;flex-direction:column;gap:.7rem;}
+.contact-detail{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--slate-l);}
+.contact-detail svg{color:var(--electric);flex-shrink:0}
+.contact-detail a{color:var(--slate-l);text-decoration:none;transition:color .2s}
+.contact-detail a:hover{color:var(--electric)}
+.info-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem}
+.info-block .kk{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;margin-bottom:.35rem}
+.info-block .vv{font-size:.83rem;color:var(--slate-l)}
+
+.form-card{
+  background:var(--glass);border:1px solid var(--border-s);
+  border-radius:12px;padding:2rem;position:relative;overflow:hidden;
+  backdrop-filter:blur(20px) saturate(150%);box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--electric),var(--orange));}
+.form-group{margin-bottom:1.25rem;}
+.form-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:.45rem;}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(8,14,26,.65);border:1px solid var(--border);
+  border-radius:5px;padding:.7rem .95rem;font-size:.9rem;
+  color:var(--white);font-family:'Figtree',sans-serif;
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--electric);box-shadow:0 0 0 3px rgba(0,212,255,.1)}
+.form-select option{background:var(--navy)}
+.form-textarea{resize:none;line-height:1.6}
+.form-radios{display:flex;gap:1rem;flex-wrap:wrap;}
+.radio-label{display:flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--slate-l);cursor:pointer;}
+.radio-label input{accent-color:var(--electric)}
+.form-submit{
+  width:100%;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--electric);color:var(--navy);
+  border:none;border-radius:5px;padding:.95rem;cursor:pointer;
+  transition:all .25s;box-shadow:0 4px 24px rgba(0,212,255,.18);
+}
+.form-submit:hover{background:#1ee0ff;transform:translateY(-1px);box-shadow:0 10px 36px rgba(0,212,255,.32)}
+
+/* ═══════════════ FOOTER + OSCILLOSCOPE ═══════════════ */
+.osc-sep{display:block;width:100%;height:90px;background:var(--navy);overflow:hidden;line-height:0}
+.osc-sep svg{width:100%;height:100%}
+.osc-line{fill:none;stroke:var(--electric);stroke-width:2;filter:drop-shadow(0 0 4px rgba(0,212,255,.6))}
+footer{background:var(--navy-m);border-top:1px solid var(--border);padding:3rem 2rem;}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.footer-copy{font-size:.8rem;color:var(--slate);line-height:1.7}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-family:'Rajdhani',sans-serif;font-size:.92rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--slate);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--electric)}
+
+/* ═══════════════ WA FLOAT ═══════════════ */
+#wa-float{
+  position:fixed;bottom:1.75rem;right:1.75rem;z-index:99;
+  width:54px;height:54px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 24px rgba(37,211,102,.4);transition:all .25s;text-decoration:none;
+}
+#wa-float::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:radar 2.4s ease-out infinite}
+#wa-float:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(37,211,102,.5)}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:980px){
+  .hero-content{grid-template-columns:1fr;gap:2.5rem}
+  .hero-card{max-width:480px}
+  .campus-inner,.contact-wrap{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .metric-strip{grid-template-columns:1fr 1fr}
+  .plant-schematic{opacity:.25}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .logos-wall{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .why-grid,.metric-strip{grid-template-columns:1fr}
+  .campus-perks{grid-template-columns:1fr}
+  .section{padding:5rem 1.25rem}
+  .hero-scroll{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .logos-wall{grid-template-columns:repeat(2,1fr)}
+  .logo-tile{height:92px;padding:1.1rem 1.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body class="noise">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="lt" data-txt="DiDAC-T">DiDAC<span>-T</span></span> <span class="logo-badge">OTEC</span></a>
+    <ul class="nav-links">
+      <li><a href="#areas">Áreas</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#modalidades">Modalidades</a></li>
+      <li><a href="#campus">Campus Virtual</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Cotizar</a>
+  </div>
+  <div id="nav-progress"></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="grid-bg" data-screen-label="Hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag fu"><span class="live"></span>Capacitación · Consultoría · Soporte Técnico</div>
+      <h1 class="hero-h1">
+        Conocimiento<br>
+        <em>técnico</em> que<br>
+        <span class="outline">impulsa</span><br>
+        industrias
+      </h1>
+      <p class="hero-desc">
+        Formación especializada en automatización industrial e informática aplicada.
+        Desde los fundamentos hasta Industria 4.0, con planes a medida para cada organización.
+      </p>
+      <div class="hero-actions">
+        <a href="#programas" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+          Ver programas
+        </a>
+        <a href="#contacto" class="btn-outline">Cotizar capacitación</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-head">
+        <span>// system.status</span>
+        <span class="stat-live"><span class="d"></span>ONLINE</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-n" data-count="200" data-prefix="+">+0</div>
+          <div class="stat-l">Profesionales capacitados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" data-count="2">0</div>
+          <div class="stat-l">Grandes áreas de formación</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" data-count="100" data-suffix="%">0%</div>
+          <div class="stat-l">Programas a medida</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" data-count="3">0</div>
+          <div class="stat-l">Modalidades disponibles</div>
+        </div>
+      </div>
+      <div class="hero-domains">
+        <div class="domain-pill"><span class="dot"></span>Automatización Industrial / Industria 4.0</div>
+        <div class="domain-pill"><span class="dot"></span>PLC · SCADA · HMI · MES</div>
+        <div class="domain-pill"><span class="dot orange"></span>Informática · Ciberseguridad · Programación</div>
+        <div class="domain-pill"><span class="dot orange"></span>Consultoría y Soporte Técnico</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ÁREAS -->
+<section id="areas" class="section" data-screen-label="Áreas">
+  <div class="container">
+    <div class="section-tag reveal">Áreas de formación</div>
+    <h2 class="section-h2 reveal d1">Lo que <span>dominamos</span></h2>
+    <p class="section-lead reveal d2">Dos grandes ejes de conocimiento, con profundidad técnica real y aplicación directa en el mundo laboral.</p>
+
+    <div class="areas-grid tilt-wrap">
+      <div class="area-card reveal tilt">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/><path d="M9 7l-2-2M15 7l2-2M9 13l-2 2M15 13l2 2"/></svg>
+        </div>
+        <h3>Automatización Industrial</h3>
+        <p>Formación completa en los sistemas que mueven la industria moderna: desde hidráulica y neumática hasta redes industriales y plataformas de control avanzadas.</p>
+        <div class="area-tags">
+          <span class="area-tag-chip">Hidráulica</span>
+          <span class="area-tag-chip">Neumática</span>
+          <span class="area-tag-chip">PLC</span>
+          <span class="area-tag-chip">SCADA</span>
+          <span class="area-tag-chip">HMI</span>
+          <span class="area-tag-chip">MES</span>
+          <span class="area-tag-chip">Industria 4.0</span>
+          <span class="area-tag-chip">IoT Industrial</span>
+        </div>
+      </div>
+
+      <div class="area-card reveal d1 tilt">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Informática y Tecnología</h3>
+        <p>Desde ofimática avanzada hasta ciberseguridad y desarrollo de software. Formamos a equipos con las competencias digitales que la empresa moderna requiere.</p>
+        <div class="area-tags">
+          <span class="area-tag-chip">Ofimática</span>
+          <span class="area-tag-chip">Ciberseguridad</span>
+          <span class="area-tag-chip">Programación</span>
+          <span class="area-tag-chip">Automatización de procesos</span>
+          <span class="area-tag-chip">Asesoría TI</span>
+        </div>
+      </div>
+
+      <div class="area-card reveal d2 tilt">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Consultoría y Soporte Técnico</h3>
+        <p>Diagnóstico, asesoría estratégica e implementación de soluciones tecnológicas. Acompañamos a tu organización más allá de la sala de clases.</p>
+        <div class="area-tags">
+          <span class="area-tag-chip">Diagnóstico tecnológico</span>
+          <span class="area-tag-chip">Diseño de planes</span>
+          <span class="area-tag-chip">Soporte in-company</span>
+          <span class="area-tag-chip">Gestión del cambio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- metric strip with counters -->
+    <div class="metric-strip">
+      <div class="metric reveal"><div class="mn" data-count="200" data-prefix="+">+0</div><div class="ml">Profesionales formados</div></div>
+      <div class="metric reveal d1"><div class="mn" data-count="100" data-suffix="%"><span>0</span><span class="suf">%</span></div><div class="ml">Programas a medida</div></div>
+      <div class="metric reveal d2"><div class="mn" data-count="24" data-suffix="/7">0</div><div class="ml">Acceso campus virtual</div></div>
+      <div class="metric reveal d3"><div class="mn" data-count="2" data-prefix="IT/OT" data-static="1">IT/OT</div><div class="ml">Cobertura integrada</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAS / RUTA -->
+<section id="programas" class="section" data-screen-label="Programas">
+  <div class="plant-schematic" aria-hidden="true">
+    <svg viewBox="0 0 820 520" fill="none" stroke="currentColor" stroke-width="1.2">
+      <!-- tanks -->
+      <rect class="draw" x="60" y="200" width="90" height="160" rx="6" opacity=".5"/>
+      <ellipse class="draw" cx="105" cy="200" rx="45" ry="14" opacity=".5"/>
+      <rect class="draw" x="200" y="240" width="70" height="120" rx="6" opacity=".5"/>
+      <ellipse class="draw" cx="235" cy="240" rx="35" ry="11" opacity=".5"/>
+      <!-- pipes -->
+      <path class="draw" d="M150 280 L200 280" opacity=".6"/>
+      <path class="draw" d="M270 300 L360 300 L360 180 L500 180" opacity=".6"/>
+      <path class="draw" d="M500 180 L500 360 L640 360" opacity=".6"/>
+      <!-- valves / gauges -->
+      <circle class="draw" cx="360" cy="300" r="16" opacity=".7"/>
+      <path class="draw" d="M349 300 L371 300 M360 289 L360 311" opacity=".7"/>
+      <circle class="draw" cx="500" cy="270" r="20" opacity=".7"/>
+      <path class="draw" d="M500 270 L512 258" opacity=".7"/>
+      <!-- control box -->
+      <rect class="draw" x="630" y="300" width="120" height="120" rx="8" opacity=".6"/>
+      <path class="draw" d="M650 330 H730 M650 350 H710 M650 370 H730 M650 390 H700" opacity=".5"/>
+      <circle class="draw" cx="720" cy="320" r="5" fill="currentColor" opacity=".5"/>
+      <!-- conveyor -->
+      <path class="draw" d="M60 440 L380 440" opacity=".5"/>
+      <circle class="draw" cx="90" cy="440" r="14" opacity=".5"/>
+      <circle class="draw" cx="350" cy="440" r="14" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-tag reveal">Ruta de formación</div>
+    <h2 class="section-h2 reveal d1">De los <span>fundamentos</span><br>a la vanguardia</h2>
+    <p class="section-lead reveal d2">Una ruta diseñada para cubrir todos los niveles: desde quien parte de cero hasta el profesional que necesita especialización comercial o técnica de punta.</p>
+
+    <div class="ruta-wrap">
+      <div class="ruta-line"></div>
+      <div class="ruta-items">
+
+        <div class="ruta-item reveal">
+          <div class="ruta-node">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="ruta-body">
+            <h3>Fundamentos de la Automatización</h3>
+            <p>Conceptos esenciales de hidráulica, neumática y control eléctrico. Programación básica de PLC, lectura de planos y lógica de proceso. El punto de partida para cualquier técnico o profesional que quiere entrar al mundo industrial.</p>
+            <div class="ruta-chips">
+              <span class="ruta-chip">Hidráulica básica</span>
+              <span class="ruta-chip">Neumática</span>
+              <span class="ruta-chip">PLC intro</span>
+              <span class="ruta-chip">Lógica de control</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ruta-item reveal d1">
+          <div class="ruta-node">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 12h10M12 7v10"/></svg>
+          </div>
+          <div class="ruta-body">
+            <h3>Control Avanzado e Integración de Sistemas</h3>
+            <p>Programación avanzada de PLC Siemens y Allen-Bradley, configuración de redes industriales, HMI/SCADA y sistemas MES. Para técnicos e ingenieros que requieren profundizar en entornos productivos reales.</p>
+            <div class="ruta-chips">
+              <span class="ruta-chip">PLC Siemens S7</span>
+              <span class="ruta-chip">Allen-Bradley</span>
+              <span class="ruta-chip">SCADA / HMI</span>
+              <span class="ruta-chip">Redes industriales</span>
+              <span class="ruta-chip">MES</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ruta-item reveal d2">
+          <div class="ruta-node highlight">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="ruta-body">
+            <div class="ruta-highlight-badge">★ Diferenciador DiDAC-T</div>
+            <h3>Capacitación Comercial: Venta y Difusión de Dispositivos de Automatización</h3>
+            <p>Un programa único: formamos a vendedores técnicos, representantes de marcas y distribuidores en el conocimiento profundo de los dispositivos de automatización que comercializan. Saber qué se vende marca la diferencia entre cerrar o perder un negocio.</p>
+            <div class="ruta-chips">
+              <span class="ruta-chip">Argumentación técnica</span>
+              <span class="ruta-chip">Demos de producto</span>
+              <span class="ruta-chip">Comparativa de marcas</span>
+              <span class="ruta-chip">Soporte pre/post venta</span>
+              <span class="ruta-chip">Fichas técnicas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ruta-item reveal d3">
+          <div class="ruta-node">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="ruta-body">
+            <h3>Industria 4.0 y Transformación Digital Industrial</h3>
+            <p>IIoT, gemelos digitales, mantenimiento predictivo con IA, integración IT/OT y conectividad en planta. Para organizaciones que quieren posicionarse en la cuarta revolución industrial.</p>
+            <div class="ruta-chips">
+              <span class="ruta-chip">IIoT</span>
+              <span class="ruta-chip">Digital Twin</span>
+              <span class="ruta-chip">Mantenimiento predictivo</span>
+              <span class="ruta-chip">IT/OT Integration</span>
+              <span class="ruta-chip">Ciberseguridad OT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ruta-item reveal">
+          <div class="ruta-node">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="ruta-body">
+            <h3>Plan a Medida para tu Organización</h3>
+            <p>Diseñamos el programa completo adaptado a tu industria, nivel técnico del equipo, objetivos del negocio y formato preferido. Diagnóstico inicial, contenido personalizado, evaluación y certificación.</p>
+            <div class="ruta-chips">
+              <span class="ruta-chip">Diagnóstico previo</span>
+              <span class="ruta-chip">Contenido personalizado</span>
+              <span class="ruta-chip">Certificación DiDAC-T</span>
+              <span class="ruta-chip">Seguimiento post-capacitación</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section id="modalidades" class="section" data-screen-label="Modalidades">
+  <div class="container">
+    <div class="section-tag reveal">Cómo aprendemos</div>
+    <h2 class="section-h2 reveal d1">Modalidades <span>flexibles</span></h2>
+    <p class="section-lead reveal d2">Nos adaptamos a tu contexto: in-company, en sala o 100% online a través de nuestro campus virtual Moodle.</p>
+
+    <div class="mod-grid tilt-wrap">
+      <div class="mod-card reveal tilt">
+        <div class="mod-badge">In-Company</div>
+        <h3>Capacitación en tu Empresa</h3>
+        <p>Llevamos la formación directamente a tu planta u oficinas. Los contenidos se contextualizan con los equipos y procesos reales de tu organización.</p>
+        <ul class="mod-detail">
+          <li>Adaptado a tu entorno productivo</li>
+          <li>Equipamiento industrial disponible según necesidad</li>
+          <li>Horarios que no interrumpen la operación</li>
+          <li>Capacidad para grupos de cualquier tamaño</li>
+        </ul>
+      </div>
+
+      <div class="mod-card featured reveal d1 tilt">
+        <div class="mod-badge featured">Sala de Clases</div>
+        <h3>Formación Presencial Estructurada</h3>
+        <p>Espacio equipado con data, pantalla y conectividad para sesiones teórico-prácticas. Podemos incorporar equipamiento industrial según la disponibilidad y el programa.</p>
+        <ul class="mod-detail">
+          <li>Sala con proyección y conectividad</li>
+          <li>Equipamiento industrial disponible a demanda</li>
+          <li>Dinámica grupal y trabajo colaborativo</li>
+          <li>Material de apoyo incluido</li>
+        </ul>
+      </div>
+
+      <div class="mod-card reveal d2 tilt">
+        <div class="mod-badge">Campus Virtual</div>
+        <h3>100% Online — Plataforma Moodle</h3>
+        <p>Acceso sin restricciones geográficas a través de nuestra plataforma Moodle. Contenido asíncrono, clases en vivo, evaluaciones y foros en un solo lugar.</p>
+        <ul class="mod-detail">
+          <li>Plataforma Moodle propia de DiDAC-T</li>
+          <li>Acceso 24/7 desde cualquier dispositivo</li>
+          <li>Videos, quizzes, foros y recursos descargables</li>
+          <li>Certificados digitales al completar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS VIRTUAL -->
+<section id="campus" class="section grid-bg" data-screen-label="Campus Virtual">
+  <div class="container">
+    <div class="campus-inner">
+      <div>
+        <div class="section-tag reveal">Campus Virtual DiDAC-T</div>
+        <h2 class="section-h2 reveal d1">Tu <span>campus</span><br>siempre disponible</h2>
+        <p style="font-size:.96rem;color:var(--slate-l);line-height:1.8;margin-bottom:1.5rem" class="reveal d2">
+          Operamos nuestra propia plataforma Moodle para alojar los cursos de nuestros clientes.
+          Si tu organización necesita un campus e-learning, DiDAC-T puede diseñarlo e implementarlo por ti —
+          desde la arquitectura de cursos hasta la personalización visual con la imagen de tu empresa.
+        </p>
+        <div class="campus-perks reveal d3">
+          <div class="perk">
+            <svg class="perk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div><h4>Plataforma segura</h4><p>Moodle 4.x con backups y monitoreo continuo</p></div>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <div><h4>Diseño a tu imagen</h4><p>Campus con la identidad visual de tu empresa</p></div>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <div><h4>Seguimiento en tiempo real</h4><p>Reportes de avance, asistencia y evaluaciones</p></div>
+          </div>
+          <div class="perk">
+            <svg class="perk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <div><h4>Acceso 24/7</h4><p>Aprende a tu ritmo, desde cualquier lugar</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="campus-visual reveal d2">
+        <div class="term-head">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">campus.didac-t.cl — <span class="blink">live log</span></span>
+        </div>
+        <div class="terminal" id="terminal"></div>
+        <div class="campus-mini-bars">
+          <div class="campus-row"><span>Automatización básica</span><span class="campus-val">78%</span></div>
+          <div class="campus-bar"><div class="campus-bar-fill" data-w="78"></div></div>
+          <div class="campus-row"><span>PLC Siemens S7-1200</span><span class="campus-val">45%</span></div>
+          <div class="campus-bar"><div class="campus-bar-fill" data-w="45"></div></div>
+          <div class="campus-row"><span>Ciberseguridad Industrial</span><span class="campus-val">12%</span></div>
+          <div class="campus-bar"><div class="campus-bar-fill" data-w="12"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ DIDAC-T -->
+<section id="diferencial" class="section" data-screen-label="Diferencial">
+  <div class="container">
+    <div class="section-tag reveal">Nuestro diferencial</div>
+    <h2 class="section-h2 reveal d1">Por qué <span>DiDAC-T</span></h2>
+    <div class="why-grid tilt-wrap">
+      <div class="why-card reveal tilt"><div class="why-number">01</div><h3>Especialización real, no genérica</h3><p>Nuestros relatores son profesionales activos en la industria. No enseñamos desde libros: enseñamos desde la práctica cotidiana en entornos industriales y empresariales reales.</p></div>
+      <div class="why-card reveal d1 tilt"><div class="why-number">02</div><h3>Formación comercial exclusiva</h3><p>Únicos en ofrecer capacitación específica para vendedores y representantes de marcas de automatización. Un nicho desatendido que marca diferencia en el desempeño comercial técnico.</p></div>
+      <div class="why-card reveal d2 tilt"><div class="why-number">03</div><h3>A medida desde el inicio</h3><p>Cada programa comienza con un diagnóstico. Ajustamos nivel, duración, modalidad y contenidos para que la capacitación responda exactamente a lo que tu equipo necesita.</p></div>
+      <div class="why-card reveal d3 tilt"><div class="why-number">04</div><h3>Tecnología e-learning incluida</h3><p>Campus Moodle propio para alojar y gestionar la formación online, con reportes, evaluaciones automatizadas y certificados. Podemos implementar uno para tu empresa también.</p></div>
+      <div class="why-card reveal d1 tilt"><div class="why-number">05</div><h3>Cobertura TI + OT integrada</h3><p>La industria moderna no separa el mundo informático del industrial. Nuestra oferta abarca ambos mundos, formando profesionales con visión transversal IT/OT.</p></div>
+      <div class="why-card reveal d2 tilt"><div class="why-number">06</div><h3>Soporte antes, durante y después</h3><p>No desaparecemos al terminar la capacitación. Ofrecemos soporte técnico, consultoría y seguimiento posterior para asegurar que el conocimiento se aplique.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALIANZAS / LOGOS -->
+<section id="alianzas" class="section" data-screen-label="Alianzas">
+  <div class="container">
+    <div class="section-tag reveal">Alianzas y marcas</div>
+    <h2 class="section-h2 reveal d1">Empresas e instituciones<br>que <span>confían</span> en nosotros</h2>
+    <p class="section-lead reveal d2">Colaboramos con los líderes de la industria y de la educación técnico-profesional.</p>
+
+    <div class="logos-wall">
+      <div class="logo-tile reveal"><img src="assets/logos/grupoeducar.png" alt="Grupo Educar"/></div>
+      <div class="logo-tile reveal d1"><img src="assets/logos/festo.svg" alt="FESTO"/></div>
+      <div class="logo-tile reveal d2"><img src="assets/logos/smc.png" alt="SMC"/></div>
+      <div class="logo-tile reveal d3"><img src="assets/logos/micro.jpg" alt="MICRO Automación"/></div>
+      <div class="logo-tile reveal d4"><img src="assets/logos/cpeip.png" alt="CPEIP — Ministerio de Educación de Chile"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" class="section" data-screen-label="Testimonios">
+  <div class="container">
+    <div class="section-tag reveal">Testimonios y casos de éxito</div>
+    <h2 class="section-h2 reveal d1">Lo que dicen los <span>docentes</span><br>y líderes de la industria</h2>
+    <p class="section-lead reveal d2">Resultados reales en aulas-taller, plantas y áreas técnicas a lo largo de Chile.</p>
+
+    <div class="testi-grid">
+
+      <article class="testi-card reveal">
+        <div class="testi-head">
+          <div class="testi-avatar">MV</div>
+          <div class="testi-id">
+            <span class="testi-name">Marco Villalobos</span>
+            <span class="testi-role">Docente de Electricidad · Liceo Técnico, Región del Biobío</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">El curso de Automatización Industrial superó todas mis expectativas. El uso de equipos reales de FESTO y SMC le dio una dimensión práctica que rara vez se ve en capacitaciones para docentes. Volví a mi liceo con herramientas concretas y actualizadas.</p>
+        <span class="testi-tag">Grupo Educar — Automatización Industrial</span>
+      </article>
+
+      <article class="testi-card reveal d1">
+        <div class="testi-head">
+          <div class="testi-avatar">CP</div>
+          <div class="testi-id">
+            <span class="testi-name">Claudia Pereira</span>
+            <span class="testi-role">Docente de Electrónica · Liceo Industrial, Región de O'Higgins</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">Excelente relator. Agustín tiene una capacidad única para explicar sistemas complejos de forma clara y didáctica. La metodología de Didac-T combina teoría y práctica de manera que uno como docente puede replicar directamente en aula-taller.</p>
+        <span class="testi-tag">Grupo Educar — Automatización Industrial</span>
+      </article>
+
+      <article class="testi-card reveal d2">
+        <div class="testi-head">
+          <div class="testi-avatar orange">RO</div>
+          <div class="testi-id">
+            <span class="testi-name">Rodrigo Olivares</span>
+            <span class="testi-role">Jefe de Capacitación · MICRO Automatización</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">Llevamos años buscando un capacitador que entendiera el mundo técnico-industrial desde adentro. Con Didac-T encontramos exactamente eso: formación rigurosa, materiales de alta calidad y un profesional con décadas de experiencia en terreno.</p>
+        <span class="testi-tag orange">Manuales Técnicos — Hidráulica y Electrohidráulica</span>
+      </article>
+
+      <article class="testi-card reveal">
+        <div class="testi-head">
+          <div class="testi-avatar">JT</div>
+          <div class="testi-id">
+            <span class="testi-name">Jorge Tapia</span>
+            <span class="testi-role">Docente de Mecánica Industrial · Liceo Politécnico, Región Metropolitana</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">Soy docente de Mecánica Industrial y el curso me permitió actualizar mis competencias en neumática y electroneumática usando equipos de última generación. El nivel técnico es alto, pero la didáctica hace que todo sea accesible. Altamente recomendado.</p>
+        <span class="testi-tag">Grupo Educar — Automatización Industrial</span>
+      </article>
+
+      <article class="testi-card reveal d1">
+        <div class="testi-head">
+          <div class="testi-avatar orange">EP</div>
+          <div class="testi-id">
+            <span class="testi-name">Eduardo Palma</span>
+            <span class="testi-role">Product Manager · MICROTEC</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">Los manuales técnicos desarrollados por Didac-T para nuestra área de hidráulica proporcional son de un nivel profesional sobresaliente. Documentación clara, bien estructurada y con un enfoque práctico que nuestros técnicos valoraron enormemente.</p>
+        <span class="testi-tag orange">Manuales Técnicos — Hidráulica Proporcional</span>
+      </article>
+
+      <article class="testi-card reveal d2">
+        <div class="testi-head">
+          <div class="testi-avatar">AL</div>
+          <div class="testi-id">
+            <span class="testi-name">Andrea Loyola</span>
+            <span class="testi-role">Docente de Electricidad · Liceo Bicentenario, Región de Valparaíso</span>
+          </div>
+        </div>
+        <div class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="testi-quote">Una de las mejores capacitaciones docentes que he tomado en mis 12 años de carrera. El respaldo de marcas como FESTO y SMC garantiza que el contenido está alineado con los estándares de la industria. Didac-T marca una diferencia real en la formación EMTP.</p>
+        <span class="testi-tag">Grupo Educar — Automatización Industrial</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section" data-screen-label="Contacto">
+  <div class="container">
+    <div class="section-tag reveal">Hablemos</div>
+    <h2 class="section-h2 reveal d1">¿Listo para <span>capacitar</span><br>a tu equipo?</h2>
+
+    <div class="contact-wrap">
+      <div class="contact-info reveal d1">
+        <p>Cuéntanos qué necesitas y te preparamos una propuesta a medida. Respondemos en menos de 24 horas.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.24 6.24l1.21-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+56979401177">+56 9 7940 1177</a>
+          </div>
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contacto@didac-t.cl">contacto@didac-t.cl</a>
+          </div>
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Región de Valparaíso, Chile</span>
+          </div>
+          <div class="contact-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <a href="https://campus.didac-t.cl" target="_blank">campus.didac-t.cl</a>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.75rem">
+          <div class="info-block"><div class="kk" style="color:var(--electric)">OTEC REGISTRADA</div><div class="vv">Capacitación con posibilidad de franquicia SENCE para empresas chilenas</div></div>
+          <div class="info-block" style="border-color:rgba(255,94,26,.2)"><div class="kk" style="color:var(--orange)">CAMPUS E-LEARNING</div><div class="vv">Diseñamos e implementamos tu plataforma Moodle institucional</div></div>
+        </div>
+      </div>
+
+      <div class="form-card reveal d2">
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label class="form-label">Nombre completo</label>
+            <input class="form-input" type="text" name="nombre" placeholder="Tu nombre" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Empresa / Organización</label>
+            <input class="form-input" type="text" name="empresa" placeholder="Nombre de tu empresa" required/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <input class="form-input" type="tel" name="telefono" placeholder="+56 9 ···"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">N° personas</label>
+              <input class="form-input" type="number" name="personas" placeholder="Ej: 12" min="1"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Área de interés</label>
+            <select class="form-select" name="programa">
+              <option value="">Selecciona un área</option>
+              <option>Automatización Industrial (fundamentos)</option>
+              <option>PLC / SCADA / HMI</option>
+              <option>Hidráulica y Neumática</option>
+              <option>Capacitación comercial (venta de dispositivos)</option>
+              <option>Industria 4.0 / IIoT</option>
+              <option>Informática y Ofimática</option>
+              <option>Ciberseguridad</option>
+              <option>Programación y Automatización TI</option>
+              <option>Campus e-Learning Moodle</option>
+              <option>Plan a medida</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Modalidad preferida</label>
+            <div class="form-radios">
+              <label class="radio-label"><input type="radio" name="modalidad" value="In-Company"/> In-Company</label>
+              <label class="radio-label"><input type="radio" name="modalidad" value="Sala de clases"/> Sala de clases</label>
+              <label class="radio-label"><input type="radio" name="modalidad" value="Online"/> Online</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-textarea" name="mensaje" rows="2" placeholder="Cuéntanos más sobre tu necesidad…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar solicitud →</button>
+        </form>
+        <div id="form-ok" style="display:none;text-align:center;padding:2.5rem 1rem">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:.5rem;text-transform:uppercase">¡Solicitud enviada!</h4>
+          <p style="font-size:.85rem;color:var(--slate)">Nos contactaremos en menos de 24 horas.<br/>También puedes escribirnos al <a href="https://wa.me/56979401177" style="color:var(--electric);text-decoration:none" target="_blank">+56 9 7940 1177</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OSCILLOSCOPE SEPARATOR -->
+<div class="osc-sep" aria-hidden="true">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path id="osc-path" class="osc-line" d=""/>
+  </svg>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:.6rem"><span class="lt" data-txt="DiDAC-T">DiDAC<span style="color:var(--electric)">-T</span></span> <span class="logo-badge">OTEC</span></div>
+      <div class="footer-copy">Capacitación · Consultoría · Soporte Técnico Industrial<br>Región de Valparaíso, Chile · contacto@didac-t.cl</div>
+    </div>
+    <div class="footer-links">
+      <a href="#areas">Áreas</a>
+      <a href="#programas">Programas</a>
+      <a href="#campus">Campus Virtual</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-copy" style="text-align:right">
+      © 2025 DiDAC-T<br>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--slate)">RUT OTEC · Franquicia SENCE</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WA Flotante -->
+<a id="wa-float" href="https://wa.me/56979401177" target="_blank" title="WhatsApp DiDAC-T">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" style="position:relative;z-index:2"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+</a>
+
+<script>
+/* ════════════════ HERO PARTICLE NETWORK ════════════════ */
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let w,h,dpr,particles=[],mouse={x:-9999,y:-9999,active:false};
+  const COUNT_BASE=72;
+  let count=COUNT_BASE;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    const r=canvas.parentElement.getBoundingClientRect();
+    w=r.width;h=r.height;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    count=w<700?40:COUNT_BASE;
+    init();
+  }
+  function init(){
+    particles=[];
+    for(let i=0;i<count;i++){
+      particles.push({
+        x:Math.random()*w,y:Math.random()*h,
+        vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
+        r:Math.random()*1.6+.6,
+        orange:Math.random()<.12
+      });
+    }
+  }
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    // parallax pull toward mouse
+    for(const p of particles){
+      p.x+=p.vx;p.y+=p.vy;
+      if(mouse.active){
+        const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);
+        if(d<160){const f=(160-d)/160*.015;p.vx+=dx/d*f;p.vy+=dy/d*f;}
+      }
+      // gentle damping + bounds wrap
+      p.vx*=.992;p.vy*=.992;
+      if(p.x<-20)p.x=w+20;if(p.x>w+20)p.x=-20;
+      if(p.y<-20)p.y=h+20;if(p.y>h+20)p.y=-20;
+    }
+    // links
+    for(let i=0;i<particles.length;i++){
+      const a=particles[i];
+      for(let j=i+1;j<particles.length;j++){
+        const b=particles[j];
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+        if(d<128){
+          const op=(1-d/128)*.32;
+          ctx.strokeStyle='rgba(0,212,255,'+op+')';
+          ctx.lineWidth=.6;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+      // mouse links
+      if(mouse.active){
+        const dx=a.x-mouse.x,dy=a.y-mouse.y,d=Math.hypot(dx,dy);
+        if(d<180){
+          ctx.strokeStyle='rgba(0,255,136,'+(1-d/180)*.4+')';
+          ctx.lineWidth=.7;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();
+        }
+      }
+    }
+    // nodes
+    for(const p of particles){
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.orange?'rgba(255,94,26,.85)':'rgba(0,212,255,.85)';
+      ctx.shadowBlur=6;ctx.shadowColor=p.orange?'rgba(255,94,26,.6)':'rgba(0,212,255,.5)';
+      ctx.fill();ctx.shadowBlur=0;
+    }
+    requestAnimationFrame(step);
+  }
+  const hero=document.getElementById('hero');
+  hero.addEventListener('mousemove',e=>{
+    const r=canvas.getBoundingClientRect();
+    mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.active=true;
+  });
+  hero.addEventListener('mouseleave',()=>{mouse.active=false;mouse.x=-9999;mouse.y=-9999;});
+  window.addEventListener('resize',resize);
+  resize();
+  requestAnimationFrame(step);
+})();
+
+/* ════════════════ NAV SCROLL PROGRESS ════════════════ */
+(function(){
+  const bar=document.getElementById('nav-progress');
+  function upd(){
+    const st=window.scrollY||document.documentElement.scrollTop;
+    const dh=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(dh>0?(st/dh*100):0)+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+})();
+
+/* ════════════════ REVEAL + CLIP + COUNTERS ════════════════ */
+(function(){
+  function runCounter(el){
+    if(el.dataset.done)return;el.dataset.done='1';
+    if(el.dataset.static){return;}
+    const target=parseFloat(el.dataset.count);
+    const pre=el.dataset.prefix&&el.dataset.prefix!=='IT/OT'?el.dataset.prefix:(el.dataset.prefix||'');
+    const suf=el.dataset.suffix||'';
+    const dur=1400;const t0=performance.now();
+    function tick(now){
+      const p=Math.min((now-t0)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      const val=Math.round(target*eased);
+      el.textContent=(el.dataset.prefix&&el.dataset.prefix!=='IT/OT'?el.dataset.prefix:'')+val+suf;
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        en.target.querySelectorAll('[data-count]').forEach(runCounter);
+        if(en.target.matches('[data-count]'))runCounter(en.target);
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal,.clip-reveal').forEach(el=>io.observe(el));
+  // hero counters fire on load (visible immediately)
+  setTimeout(()=>{document.querySelectorAll('#hero [data-count]').forEach(runCounter);},500);
+})();
+
+/* ════════════════ CAMPUS PROGRESS BARS ════════════════ */
+(function(){
+  const sec=document.getElementById('campus');
+  const io=new IntersectionObserver((e)=>{
+    e.forEach(en=>{if(en.isIntersecting){
+      document.querySelectorAll('.campus-bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});
+      io.disconnect();
+    }});
+  },{threshold:.3});
+  if(sec)io.observe(sec);
+})();
+
+/* ════════════════ 3D TILT ════════════════ */
+(function(){
+  const cards=document.querySelectorAll('.tilt');
+  const fine=window.matchMedia('(pointer:fine)').matches;
+  if(!fine)return;
+  cards.forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      const rx=(py-.5)*-7,ry=(px-.5)*7;
+      card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      card.style.setProperty('--mx',(px*100)+'%');
+      card.style.setProperty('--my',(py*100)+'%');
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+})();
+
+/* ════════════════ CIRCUIT / PLANT DRAW ON SCROLL ════════════════ */
+(function(){
+  const paths=document.querySelectorAll('.plant-schematic .draw');
+  paths.forEach(p=>{
+    try{const len=p.getTotalLength?p.getTotalLength():400;
+      p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+      p.style.transition='stroke-dashoffset 1.6s ease';
+    }catch(e){}
+  });
+  const sec=document.getElementById('programas');
+  const io=new IntersectionObserver((e)=>{
+    e.forEach(en=>{if(en.isIntersecting){
+      paths.forEach((p,i)=>{setTimeout(()=>{p.style.strokeDashoffset='0';},i*80);});
+      io.disconnect();
+    }});
+  },{threshold:.15});
+  if(sec)io.observe(sec);
+})();
+
+/* ════════════════ TERMINAL TYPING ════════════════ */
+(function(){
+  const term=document.getElementById('terminal');
+  if(!term)return;
+  const logs=[
+    {t:'10:02:14',c:'',m:'Inicializando campus.didac-t.cl …'},
+    {t:'10:02:15',c:'ok',m:'Servidor Moodle 4.x · conexión establecida'},
+    {t:'10:02:18',c:'usr',m:'Usuario conectado: j.morales@empresa.cl'},
+    {t:'10:02:21',c:'',m:'Curso iniciado → Automatización básica'},
+    {t:'10:02:34',c:'ok',m:'Módulo 03 completado · 78% de avance'},
+    {t:'10:03:02',c:'warn',m:'Evaluación pendiente: PLC Siemens S7-1200'},
+    {t:'10:03:19',c:'usr',m:'Usuario conectado: equipo.planta02 (3)'},
+    {t:'10:03:40',c:'ok',m:'Evaluación completada · nota 6.4 / 7.0'},
+    {t:'10:04:05',c:'',m:'Certificado digital generado [DIDACT-2025-0412]'},
+    {t:'10:04:21',c:'ok',m:'Backup automático ejecutado · sin errores'},
+  ];
+  let li=0;
+  function addLine(){
+    if(li>=logs.length){
+      // loop: clear after a pause
+      setTimeout(()=>{term.innerHTML='';li=0;type();},2600);
+      return;
+    }
+    const log=logs[li];const line=document.createElement('span');
+    line.className='term-line';
+    term.appendChild(line);
+    const full=log.m;let ci=0;
+    const prefix=`<span class="ts">[${log.t}]</span> `;
+    function typeChar(){
+      const cls=log.c?(' class="'+log.c+'"'):'';
+      line.innerHTML=prefix+'<span'+cls+'>'+full.slice(0,ci)+'</span>'+'<span class="term-cursor"></span>';
+      ci++;
+      // keep scroll pinned to bottom of terminal box
+      term.scrollTop=term.scrollHeight;
+      if(ci<=full.length){setTimeout(typeChar,18+Math.random()*22);}
+      else{
+        const cls2=log.c?(' class="'+log.c+'"'):'';
+        line.innerHTML=prefix+'<span'+cls2+'>'+full+'</span>';
+        li++;setTimeout(addLine,420+Math.random()*350);
+      }
+    }
+    typeChar();
+  }
+  function type(){addLine();}
+  // start when in view
+  const io=new IntersectionObserver((e)=>{
+    e.forEach(en=>{if(en.isIntersecting){type();io.disconnect();}});
+  },{threshold:.3});
+  io.observe(term);
+})();
+
+/* ════════════════ OSCILLOSCOPE WAVE ════════════════ */
+(function(){
+  const path=document.getElementById('osc-path');
+  if(!path)return;
+  const W=1440,H=90,mid=H/2;let t=0;
+  function draw(){
+    let d='M0 '+mid;
+    for(let x=0;x<=W;x+=8){
+      const y=mid
+        +Math.sin((x*0.012)+t)*16
+        +Math.sin((x*0.045)+t*1.7)*7
+        +Math.sin((x*0.003)+t*0.6)*10;
+      d+=' L'+x+' '+y.toFixed(1);
+    }
+    path.setAttribute('d',d);
+    t+=0.04;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ════════════════ NAV BG ON SCROLL ════════════════ */
+(function(){
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>40){nav.style.background='rgba(8,14,26,0.9)';}
+    else{nav.style.background='rgba(8,14,26,0.72)';}
+  },{passive:true});
+})();
+
+/* ════════════════ FORM (mailto) ════════════════ */
+function submitForm(e){
+  e.preventDefault();
+  const f=e.target;
+  const get=n=>{const el=f.elements[n];return el?el.value:'';};
+  const modal=(f.querySelector('input[name="modalidad"]:checked')||{}).value||'No especificada';
+  const subject=encodeURIComponent('Solicitud de capacitación — '+(get('empresa')||'DiDAC-T'));
+  const body=encodeURIComponent(
+    'Nombre: '+get('nombre')+'\n'+
+    'Empresa: '+get('empresa')+'\n'+
+    'Teléfono: '+get('telefono')+'\n'+
+    'N° personas: '+get('personas')+'\n'+
+    'Área de interés: '+get('programa')+'\n'+
+    'Modalidad: '+modal+'\n\n'+
+    'Mensaje:\n'+get('mensaje')
+  );
+  window.location.href='mailto:contacto@didac-t.cl?subject='+subject+'&body='+body;
+  f.style.display='none';
+  document.getElementById('form-ok').style.display='block';
+}
+</script>
+</body>
+</html>
